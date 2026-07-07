@@ -1,0 +1,346 @@
+.container {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 40px 16px;
+}
+
+header {
+  margin-bottom: 28px;
+  text-align: left;
+}
+header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+.date {
+  color: var(--text-dim);
+  font-size: 14px;
+  margin-top: 6px;
+}
+
+.progress-wrap {
+  margin-top: 16px;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+.progress-bar {
+  height: 8px;
+  background: var(--card);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--success));
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.error-banner {
+  background: rgba(255, 92, 108, 0.12);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+/* 입력 폼 */
+.input-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  margin-bottom: 20px;
+}
+.input-row {
+  display: flex;
+  gap: 8px;
+}
+.input-row input[type='text'] {
+  flex: 1;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.input-row input[type='text']:focus {
+  border-color: var(--accent);
+}
+.input-row input[type='text']::placeholder {
+  color: var(--text-dim);
+}
+.add-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0 20px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.add-btn:hover {
+  background: var(--accent-hover);
+}
+
+.options-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.options-row select,
+.options-row input[type='date'] {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 10px;
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+.options-row select:focus,
+.options-row input[type='date']:focus {
+  border-color: var(--accent);
+}
+.options-row input[type='date'] {
+  color-scheme: dark;
+}
+
+/* 필터 */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filters {
+  display: flex;
+  gap: 6px;
+}
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-family: inherit;
+}
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--text-dim);
+}
+.filter-btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.clear-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: color 0.15s;
+}
+.clear-btn:hover {
+  color: var(--danger);
+}
+
+/* 할일 목록 */
+.todo-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.todo-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: background 0.15s, opacity 0.2s;
+}
+.todo-item:hover {
+  background: var(--card-hover);
+}
+.todo-item.done {
+  opacity: 0.55;
+}
+.todo-item.done .todo-text {
+  text-decoration: line-through;
+  color: var(--text-dim);
+}
+
+.checkbox {
+  width: 22px;
+  height: 22px;
+  min-width: 22px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+  background: transparent;
+}
+.checkbox:hover {
+  border-color: var(--accent);
+}
+.todo-item.done .checkbox {
+  background: var(--success);
+  border-color: var(--success);
+}
+.checkbox svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.todo-item.done .checkbox svg {
+  opacity: 1;
+}
+
+.todo-body {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
+.todo-text {
+  font-size: 15px;
+  word-break: break-word;
+}
+.todo-edit-input {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+}
+.todo-meta {
+  display: flex;
+  gap: 8px;
+  margin-top: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.badge {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-weight: 600;
+}
+.badge.p-high {
+  background: rgba(255, 92, 108, 0.15);
+  color: var(--danger);
+}
+.badge.p-mid {
+  background: rgba(255, 181, 71, 0.15);
+  color: var(--warning);
+}
+.badge.p-low {
+  background: rgba(62, 207, 142, 0.15);
+  color: var(--success);
+}
+.due {
+  font-size: 12px;
+  color: var(--text-dim);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.due.overdue {
+  color: var(--danger);
+  font-weight: 600;
+}
+.due.today {
+  color: var(--warning);
+  font-weight: 600;
+}
+
+.item-actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.todo-item:hover .item-actions {
+  opacity: 1;
+}
+.icon-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  display: flex;
+  transition: all 0.15s;
+}
+.icon-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+.icon-btn.delete:hover {
+  color: var(--danger);
+}
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.empty {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-dim);
+}
+.empty .emoji {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+.empty p {
+  font-size: 14px;
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 24px 12px;
+  }
+  header h1 {
+    font-size: 24px;
+  }
+  .item-actions {
+    opacity: 1;
+  }
+}

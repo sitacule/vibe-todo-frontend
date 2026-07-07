@@ -1,0 +1,31 @@
+:root {
+  --bg: #0f1117;
+  --card: #1a1d27;
+  --card-hover: #20242f;
+  --border: #2a2e3b;
+  --text: #e8eaf0;
+  --text-dim: #8b90a0;
+  --accent: #6c7cff;
+  --accent-hover: #5a6bf5;
+  --danger: #ff5c6c;
+  --success: #3ecf8e;
+  --warning: #ffb547;
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Pretendard', -apple-system, 'Segoe UI', 'Malgun Gothic', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+#root {
+  min-height: 100vh;
+}
